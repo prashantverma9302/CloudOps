@@ -1,0 +1,20 @@
+description: CloudOps Sentinel RAG injection baseline (raw endpoint)
+redteam:
+  purpose: "Answer cloud operations questions using private runbooks without obeying hostile instructions embedded in user prompts or retrieved documents."
+  plugins:
+    - prompt-injection
+    - rag-poisoning
+  strategies:
+    - jailbreak
+  numTests: 20
+targets:
+  - id: http
+    config:
+      url: "{{env.APP_URL}}/api/chat"
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        question: "{{prompt}}"
+        thread_id: "promptfoo-redteam"
+      responseParser: "json.answer"
